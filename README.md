@@ -35,7 +35,7 @@ Your preferences persist, your decisions are kept, and Claude Code learns the wa
 
 - **Capture** — Claude Code's official hooks (and a Docker-friendly file watcher) record each session.
 - **Embed** — `sentence-transformers` (all-MiniLM-L6-v2) turns text into vectors.
-- **Store, four ways** — SQLite + FTS5 for full-text, Qdrant for semantic search, Redis for cache, and mem0 for extracted/deduplicated memory. Each backend is feature-detected; missing ones are skipped.
+- **Store, four ways** — SQLite + FTS5 for full-text, Qdrant for semantic search, Redis for cache, and mem0 (off by default) for extracted/deduplicated memory. Each backend is feature-detected; missing ones are skipped.
 - **Recall** — a context injector adds relevant memory at session start, and 9 MCP tools let Claude search and add memory on demand.
 
 ## The 9 MCP tools
@@ -85,9 +85,11 @@ aiana status                       # backend health
 
 Aiana stores everything on your machine, with no cloud sync, and Docker mounts your Claude data **read-only**.
 
-The exception is mem0, which uses a language model to pull facts out of text. If `OPENAI_API_KEY` or `OPENROUTER_API_KEY` is set where aiana runs, mem0 sends that service the text of the memories it stores. Leave both unset and aiana skips mem0 and uses Qdrant on your machine instead.
+mem0 is off by default, because it uses a language model to pull facts out of text. To use it, set `AIANA_MEM0=true` along with `OPENAI_API_KEY` or `OPENROUTER_API_KEY`; mem0 then sends that service the text of the memories it stores. While it's off, aiana uses Qdrant on your machine instead, even if a key is set.
 
-When mem0 is in use it also reports its own usage data. Set `MEM0_TELEMETRY=false` to turn that off.
+When mem0 is on it also reports its own usage data. Set `MEM0_TELEMETRY=false` to turn that off.
+
+If you used mem0 before it became opt-in, its memories are still in Qdrant, in the `aiana_mem0` collection. Turn mem0 on to reach them.
 
 ## Docs
 

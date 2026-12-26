@@ -82,7 +82,7 @@ PIPE_INTRO = (
 PIPE = [
     ("Capture", "Claude Code's official hooks, or a file watcher in Docker, record each session.", False),
     ("Embed", "A small model on your machine (all-MiniLM-L6-v2) turns the text into vectors.", False),
-    ("Store", "SQLite for full text, Qdrant for meaning, Redis for cache, mem0 for extracted facts.", False),
+    ("Store", "SQLite for full text, Qdrant for meaning, Redis for cache, and mem0 for extracted facts if you turn it on.", False),
     ("Recall", "Relevant memories are added when a session starts, and the tools find more on demand.", True),
 ]
 CARDS_H = "Why give Claude Code a memory?"
@@ -115,7 +115,7 @@ GROUPS_RUN, GROUPS_H = "Tools", f"What are the {len(TOOLS)} tools?"
 GROUPS_INTRO = "Any MCP client can use them. Point it at `aiana-mcp`, which the package installs."
 SAFETY_H = "Where do my conversations go?"
 SAFETY_INTRO = (
-    "Into storage on your own machine. There is one exception worth knowing about, and you control it."
+    "Into storage on your own machine. One optional part works differently, and it stays off unless you turn it on."
 )
 SAFETY = [
     (
@@ -126,11 +126,11 @@ SAFETY = [
         "Your files are read-only",
         "In Docker, your Claude folder is mounted read-only, so Aiana can't change it.",
     ),
-    ("mem0 is up to you", "Without an OpenAI or OpenRouter key set, Aiana skips mem0 and keeps to Qdrant."),
+    ("mem0 is up to you", "It's off until you set `AIANA_MEM0=true`. Until then Aiana keeps to Qdrant, even if an OpenAI key is set."),
 ]
 WARN = (
-    "**If `OPENAI_API_KEY` or `OPENROUTER_API_KEY` is set where Aiana runs,** mem0 sends that service the text of the "
-    "memories it stores. Unset them there to keep everything on your machine."
+    "**Turning mem0 on sends text out.** It passes the memories it stores to OpenAI or OpenRouter, whichever key you "
+    "give it. Leave it off to keep everything on your machine."
 )
 SETUP_H = "How do I set it up?"
 SETUP_INTRO = (
@@ -154,6 +154,7 @@ FAQ = [
     ("Does my data leave my computer?", _PRIV[0]),
     ("When does it use OpenAI?", _PRIV[1]),
     ("Does it send usage data?", _PRIV[2]),
+    ("Where are my older mem0 memories?", _PRIV[3]),
     ("How does it record sessions?", _HOW["Capture"]),
     ("Do I need Qdrant and Redis?", _HOW["Store"]),
     ("How does Claude get the memories back?", _HOW["Recall"][0].upper() + _HOW["Recall"][1:]),
