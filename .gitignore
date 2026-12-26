@@ -122,7 +122,6 @@ secrets.*
 .ropeproject
 
 # mkdocs documentation
-/site
 
 # mypy
 .mypy_cache/
@@ -153,3 +152,6 @@ Thumbs.db
 conversations/
 *.db
 *.sqlite
+
+# Built website
+_site/
