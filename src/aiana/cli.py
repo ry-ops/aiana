@@ -372,9 +372,11 @@ def status():
             f"[bold]Collection[/bold]: {mem0_stats.get('collection', 'N/A')}",
             title="Mem0 Memory Store (Primary)",
         ))
-    except Exception:
+    except Exception as e:
+        off = type(e).__name__ == "Mem0DisabledError"
         console.print(Panel(
-            "[dim]Not configured or not running[/dim]",
+            "[dim]Off. Memories stay in Qdrant on this machine. AIANA_MEM0=true turns it on.[/dim]"
+            if off else "[dim]Not configured or not running[/dim]",
             title="Mem0 Memory Store",
         ))
 
@@ -390,7 +392,7 @@ def status():
                 f"[bold]Status[/bold]: [green]{qdrant_stats.get('status', 'unknown')}[/green]\n"
                 f"[bold]Total Memories[/bold]: {qdrant_stats.get('total_memories', 0)}\n"
                 f"[bold]Indexed Vectors[/bold]: {qdrant_stats.get('indexed_vectors', 0)}",
-                title="Qdrant Vector Store (Fallback)",
+                title="Qdrant Vector Store",
             ))
         except Exception:
             console.print(Panel(

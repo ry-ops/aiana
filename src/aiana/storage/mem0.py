@@ -1,14 +1,21 @@
-"""Mem0 memory storage for enhanced AI memory management."""
+"""Mem0 memory storage for enhanced AI memory management.
+
+Off unless AIANA_MEM0=true. Mem0 pulls facts out of text with a language model, which by
+default is OpenAI's (or OpenRouter's), so using it sends memory text off this machine.
+"""
 
 import os
 from datetime import datetime
 from typing import Optional
 
-try:
-    from mem0 import Memory
-    MEM0_AVAILABLE = True
-except ImportError:
-    MEM0_AVAILABLE = False
+
+class Mem0DisabledError(RuntimeError):
+    """Mem0 is off because the user hasn't turned it on."""
+
+
+def mem0_enabled() -> bool:
+    """Whether the user has opted in to Mem0 with AIANA_MEM0."""
+    return os.environ.get("AIANA_MEM0", "").strip().lower() in ("1", "true", "yes", "on")
 
 
 class Mem0Storage:
@@ -35,11 +42,20 @@ class Mem0Storage:
             qdrant_url: Qdrant server URL. Defaults to QDRANT_URL env var or localhost.
             qdrant_collection: Collection name for Mem0 memories.
             user_id: Default user ID for memory operations.
+
+        Raises:
+            Mem0DisabledError: AIANA_MEM0 isn't set to true. Callers fall back to Qdrant.
         """
-        if not MEM0_AVAILABLE:
-            raise ImportError(
-                "Mem0 not installed. Install with: pip install mem0ai"
+        if not mem0_enabled():
+            raise Mem0DisabledError(
+                "Mem0 is off. Set AIANA_MEM0=true to use it; it sends memory text to a language model."
             )
+
+        # Imported here so that nothing of Mem0's, its usage reporting included, loads while it's off.
+        try:
+            from mem0 import Memory
+        except ImportError as e:
+            raise ImportError("Mem0 not installed. Install with: pip install mem0ai") from e
 
         self.qdrant_url = qdrant_url or os.environ.get("QDRANT_URL", "http://localhost:6333")
         self.collection_name = qdrant_collection
