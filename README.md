@@ -4,13 +4,15 @@
 
 <h1 align="center">Aiana</h1>
 
-<p align="center"><b>A memory for Claude Code.</b> Aiana watches your sessions, remembers what happened, and feeds it back into new ones — so every session builds on the last instead of starting cold. 100% local.</p>
+<p align="center"><b>A memory for Claude Code.</b> Aiana watches your sessions, remembers what happened, and feeds it back into new ones — so every session builds on the last instead of starting cold. Local by default.</p>
+
+<p align="center"><a href="https://ry-ops.github.io/aiana/"><b>See the website</b></a></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/MCP%20tools-9-b58cff" alt="9 MCP tools">
   <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10+-3ec7ff" alt="Python 3.10+"></a>
   <img src="https://img.shields.io/badge/storage-SQLite%20·%20Qdrant%20·%20Redis%20·%20mem0-7c6cff" alt="Storage backends">
-  <img src="https://img.shields.io/badge/data-100%25%20local-3ddc84" alt="100% local">
+  <img src="https://img.shields.io/badge/data-local%20by%20default-3ddc84" alt="Local by default">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8b96ad" alt="MIT"></a>
 </p>
 
@@ -81,7 +83,11 @@ aiana status                       # backend health
 
 ## Privacy
 
-Everything stays on your machine: local storage, no cloud sync, and Docker mounts your Claude data **read-only**. Nothing leaves your system.
+Aiana stores everything on your machine, with no cloud sync, and Docker mounts your Claude data **read-only**.
+
+The exception is mem0, which uses a language model to pull facts out of text. If `OPENAI_API_KEY` or `OPENROUTER_API_KEY` is set where aiana runs, mem0 sends that service the text of the memories it stores. Leave both unset and aiana skips mem0 and uses Qdrant on your machine instead.
+
+When mem0 is in use it also reports its own usage data. Set `MEM0_TELEMETRY=false` to turn that off.
 
 ## Docs
 
