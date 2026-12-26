@@ -40,7 +40,7 @@ dependencies = [
     "redis>=5.0.0",
     "qdrant-client>=1.7.0",
     "sentence-transformers>=2.2.0",
-    "mcp>=1.0.0",
+    "mcp>=1.0.0,<2",  # 2.x dropped the Server decorators that src/aiana/mcp/server.py uses
     "mem0ai>=1.0.3,<2.0",  # Pinned: wrapper pattern isolates breaking changes
 ]
 
@@ -74,7 +74,7 @@ vector = [
     "mem0ai>=1.0.3,<2.0",
 ]
 mcp = [
-    "mcp>=1.0.0",
+    "mcp>=1.0.0,<2",  # 2.x dropped the Server decorators that src/aiana/mcp/server.py uses
 ]
 mlx = [
     "mlx-embeddings>=0.1.0",
